@@ -3,48 +3,105 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Document</title>
+    <title>SIAKAD - Sistem Informasi Akademik</title>
 
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js" defer></script>
 
     <style>
-        :root{ --primary: #0d6efd; --dark: #212529 }
-        body{ min-height:100vh; display:flex; align-items:center; justify-content:center; background: linear-gradient(180deg,#f8fbff, #ffffff); }
-
-        .brand { text-align:center; }
-        .brand-title { font-size: clamp(2rem, 6vw, 4rem); font-weight:700; letter-spacing: -1px; line-height:1; }
-        .brand-title .brand-highlight { color: var(--primary); display:inline-block; transform-origin:center; }
-        .brand-title .brand-sub { color: var(--dark); display:inline-block; }
-
-        .brand-title .gap { display:inline-block; width: 0.35   rem; }
-
-        .fade-up { opacity:0; transform: translateY(10px); animation: fadeUp .7s ease-out forwards; }
-        .fade-up.delay-1 { animation-delay: .15s; }
-        .fade-up.delay-2 { animation-delay: .32s; }
-        @keyframes fadeUp {
-            to { opacity:1; transform: translateY(0); }
+        :root {
+            --primary-color: #2c3e50;
+            --accent-color: #16a085;
+        }
+        
+        body {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
         }
 
-        .subtitle { color: #495057; margin-top:.75rem; font-size:1.05rem; }
-        .cta { margin-top:1.25rem; }
-
-        .btn-primary { transition: transform .12s ease, box-shadow .12s ease; }
-        .btn-primary:hover { transform: translateY(-2px); box-shadow: 0 6px 20px rgba(13,110,253,0.12); }
+        .landing-container {
+            text-align: center;
+            color: white;
+            padding: 2rem;
+        }
+        
+        .landing-title {
+            font-size: clamp(2.5rem, 8vw, 5rem);
+            font-weight: 700;
+            margin-bottom: 1rem;
+            text-shadow: 2px 2px 10px rgba(0,0,0,0.2);
+        }
+        
+        .landing-subtitle {
+            font-size: 1.3rem;
+            margin-bottom: 2.5rem;
+            opacity: 0.95;
+        }
+        
+        .btn-start {
+            background: white;
+            color: #764ba2;
+            padding: 1rem 3rem;
+            font-size: 1.2rem;
+            font-weight: 600;
+            border: none;
+            border-radius: 50px;
+            transition: all 0.3s ease;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.2);
+        }
+        
+        .btn-start:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+            background: #f8f9fa;
+        }
+        
+        .features {
+            margin-top: 3rem;
+            display: flex;
+            gap: 2rem;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+        
+        .feature-box {
+            background: rgba(255,255,255,0.1);
+            backdrop-filter: blur(10px);
+            padding: 1.5rem;
+            border-radius: 15px;
+            width: 200px;
+        }
+        
+        .feature-box h5 {
+            margin-top: 0.5rem;
+            font-weight: 600;
+        }
     </style>
 </head>
 <body>
-    <div class="brand">
-        <div class="brand-title fade-up delay-1">
-            <span class="brand-highlight">Si</span><span class="brand-sub">stem</span>
-            <span class="gap"></span>
-            <span class="brand-highlight">Akad</span><span class="brand-sub">emik</span>
-        </div>
-
-        <p class="subtitle fade-up delay-2">Welcome to the academic information system — fast, simple, and reliable.</p>
-
-        <div class="cta fade-up delay-2">
-            <a href="/login" class="btn btn-primary btn-lg">Get Started</a>
+    <div class="landing-container">
+        <h1 class="landing-title">SIAKAD</h1>
+        <p class="landing-subtitle">Sistem Informasi Akademik Terpadu</p>
+        
+        <a href="/login" class="btn btn-start">Mulai Sekarang</a>
+        
+        <div class="features">
+            <div class="feature-box">
+                <h5>📚 Kelola Mata Kuliah</h5>
+                <p>Sistem manajemen mata kuliah yang mudah</p>
+            </div>
+            <div class="feature-box">
+                <h5>👥 Data Mahasiswa</h5>
+                <p>Kelola data mahasiswa dengan efisien</p>
+            </div>
+            <div class="feature-box">
+                <h5>📊 Dashboard</h5>
+                <p>Pantau aktivitas akademik dengan mudah</p>
+            </div>
         </div>
     </div>
 </body>

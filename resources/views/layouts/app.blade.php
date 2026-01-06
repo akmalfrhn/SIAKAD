@@ -9,32 +9,173 @@
 
     <link href="{{ asset('vendor/bootstrap/css/bootstrap.min.css') }}" rel="stylesheet">
     <script src="{{ asset('vendor/bootstrap/js/bootstrap.bundle.min.js') }}" defer></script>
-    <!-- <link href="{{ asset('css/app.css') }}" rel="stylesheet"> optional: project css -->
 
     <style>
-        .brand-highlight { font-weight: 700; color: #0d6efd; }
-        .brand-sub { font-weight: 500; color: #212529; }
-        .nav-link { position: relative; transition: color .18s ease-in-out, transform .18s ease-in-out; }
-        .nav-link::after { content: ''; position: absolute; left: 50%; bottom: -6px; transform: translateX(-50%) scaleX(0); transform-origin: center; width: 60%; height: 3px; background: linear-gradient(90deg, rgba(13,110,253,0.9), rgba(0,123,255,0.6)); border-radius: 2px; transition: transform .2s ease; }
-        .nav-link:hover { color: #0b5ed7; transform: translateY(-2px); }
-        .nav-link:hover::after { transform: translateX(-50%) scaleX(1); }
-        .navbar-brand:hover .brand-highlight { text-shadow: 0 2px 8px rgba(13,110,253,0.18); }
-        /* small controlled gap between brand segments */
-        .brand-gap { margin: 0 4px; }
-        @media (max-width: 575px) { .navbar-nav { margin-top: .5rem; } }
+        :root {
+            --primary-color: #2c3e50;
+            --secondary-color: #34495e;
+            --accent-color: #16a085;
+            --light-bg: #ecf0f1;
+            --border-color: #bdc3c7;
+        }
+        
+        body {
+            background: var(--light-bg);
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        .navbar {
+            background: linear-gradient(135deg, var(--primary-color), var(--secondary-color)) !important;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+            padding: 1rem 0;
+        }
+        
+        .navbar-brand {
+            color: white !important;
+            font-weight: 600;
+            font-size: 1.4rem;
+            letter-spacing: 0.5px;
+        }
+        
+        .nav-link {
+            color: rgba(255,255,255,0.85) !important;
+            font-weight: 500;
+            margin: 0 0.3rem;
+            padding: 0.5rem 1rem !important;
+            border-radius: 6px;
+            transition: all 0.3s ease;
+        }
+        
+        .nav-link:hover {
+            background: rgba(255,255,255,0.1);
+            color: white !important;
+            transform: translateY(-2px);
+        }
+        
+        main {
+            margin-top: 2rem;
+            margin-bottom: 2rem;
+        }
+        
+        .card {
+            border: none;
+            border-radius: 10px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.08);
+            margin-bottom: 1.5rem;
+        }
+        
+        .card-header {
+            background: var(--primary-color);
+            color: white;
+            font-weight: 600;
+            border-radius: 10px 10px 0 0 !important;
+            padding: 1rem 1.5rem;
+        }
+        
+        .btn-primary {
+            background: var(--accent-color);
+            border: none;
+            padding: 0.6rem 1.5rem;
+            font-weight: 500;
+            border-radius: 6px;
+            transition: all 0.3s ease;
+        }
+        
+        .btn-primary:hover {
+            background: #138d75;
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(22,160,133,0.3);
+        }
+        
+        .btn-warning {
+            background: #f39c12;
+            border: none;
+            color: white;
+            border-radius: 6px;
+        }
+        
+        .btn-warning:hover {
+            background: #e67e22;
+            color: white;
+        }
+        
+        .btn-danger {
+            background: #e74c3c;
+            border: none;
+            border-radius: 6px;
+        }
+        
+        .btn-danger:hover {
+            background: #c0392b;
+        }
+        
+        .table {
+            background: white;
+            border-radius: 8px;
+            overflow: hidden;
+        }
+        
+        .table thead {
+            background: var(--secondary-color);
+            color: white;
+        }
+        
+        .table tbody tr:hover {
+            background: #f8f9fa;
+        }
+        
+        footer {
+            background: var(--primary-color);
+            color: white;
+            padding: 1.5rem 0;
+            margin-top: 3rem;
+        }
+        
+        .badge {
+            padding: 0.4rem 0.8rem;
+            font-weight: 500;
+            border-radius: 6px;
+        }
+        
+        .nav-tabs .nav-link {
+            color: var(--primary-color) !important;
+            border: none;
+            border-bottom: 3px solid transparent;
+            background: none;
+            margin: 0;
+            border-radius: 0;
+        }
+        
+        .nav-tabs .nav-link:hover {
+            border-bottom-color: var(--accent-color);
+            background: none;
+            transform: none;
+        }
+        
+        .nav-tabs .nav-link.active {
+            color: var(--accent-color) !important;
+            border-bottom-color: var(--accent-color);
+            background: none;
+        }
+
+        @media (max-width: 768px) {
+            .navbar-nav {
+                margin-top: 1rem;
+            }
+            
+            .nav-link {
+                margin: 0.2rem 0;
+            }
+        }
     </style>
 
 @stack('head')
 </head>
 <body>
-    <nav class="navbar navbar-expand-lg navbar-light bg-white border-bottom">
+    <nav class="navbar navbar-expand-lg navbar-dark">
         <div class="container-fluid">
-            <a class="navbar-brand d-flex align-items-baseline" href="/">
-                <div class="brand-title fade-up delay-1">
-                    <span class="brand-highlight">Si</span><span class="brand-sub">stem</span>
-                    <span class="brand-gap"></span>
-                    <span class="brand-highlight">Akad</span><span class="brand-sub">emik</span>
-                </div>
+            <a class="navbar-brand" href="/">
+                SIAKAD System
             </a>
 
             <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#mainNavbar" aria-controls="mainNavbar" aria-expanded="false" aria-label="Toggle navigation">
@@ -66,9 +207,9 @@
         @yield('content')
     </main>
 
-    <footer>
-        <div class="text-center py-3 mt-4 border-top">
-            &copy; {{ date('Y') }} SIAKAD. All rights reserved.
+    <footer class="text-center">
+        <div class="container">
+            &copy; {{ date('Y') }} SIAKAD System. All rights reserved.
         </div>
     </footer>
     <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>

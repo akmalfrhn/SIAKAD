@@ -26,9 +26,9 @@ class UsersSeeder extends Seeder
             'status' => 'active',
         ]);
         UsersModel::create([
-            'user_id' => 241511053,
-            'username' => 'student1',
-            'password' => Hash::make('student123'),
+            'user_id' => 241511036,
+            'username' => 'akmal',
+            'password' => Hash::make('password123'),
             'role' => 'student',
             'full_name' => 'Student One',
             'email' => 'student1example@gmail.com',

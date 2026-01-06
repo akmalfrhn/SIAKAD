@@ -17,9 +17,9 @@ class StudentsSeeder extends Seeder
      */
     public function run(): void
     {
-        $user1 = UsersModel::where('username', 'student1')->first();
+        $user1 = UsersModel::where('username', 'akmal')->first();
         if (! $user1) {
-            $this->command->info('User with username "student1" not found. Skipping student1 creation.');
+            $this->command->info('User with username "akmal" not found. Skipping akmal creation.');
         } else {
             StudentsModel::create([
                 'student_id' => $user1->user_id ?? $user1->id,

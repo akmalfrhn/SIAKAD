@@ -1,39 +1,56 @@
 @extends('layouts.app')
 
 @section('content')
-<div class="container">
-    {{-- Kode HTML Anda sudah OK, tidak perlu diubah --}}
-    <div class="d-flex justify-content-between align-items-center mb-3">
-        <h3>Available Courses</h3>
-        <div>
-            <span class="me-2">NIM: <strong>{{ $student->student_id }}</strong></span>
-            <span>Semester: <strong>{{ $student->semester }}</strong></span>
+<div class="row">
+    <div class="col-12 mb-3">
+        <div class="card">
+            <div class="card-body">
+                <div class="d-flex justify-content-between align-items-center">
+                    <h5 class="mb-0">📚 Pendaftaran Mata Kuliah</h5>
+                    <div>
+                        <span class="badge bg-secondary me-2">NIM: {{ $student->student_id }}</span>
+                        <span class="badge bg-info">Semester {{ $student->semester }}</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="row">
+    <div class="col-md-8">
+        <div class="card mb-3">
+            <div class="card-header">
+                📋 Daftar Mata Kuliah Tersedia
+            </div>
+            <div class="card-body">
+                <ul id="course-list" class="list-group"></ul>
+            </div>
+        </div>
+
+        <div class="card">
+            <div class="card-body">
+                <div class="d-flex justify-content-between align-items-center">
+                    <button id="btn-enroll-selected" class="btn btn-primary">✅ Daftar Yang Dipilih</button>
+                    <h5 class="mb-0">Total SKS: <span class="badge bg-success" id="total-sks">0</span></h5>
+                </div>
+            </div>
         </div>
     </div>
 
-    <div class="row">
-        {{-- Left: course list with checkboxes --}}
-        <div class="col-md-8">
-            <div id="course-list-container" class="card mb-3">
-                <div class="card-body">
-                    <ul id="course-list" class="list-group"></ul>
-                </div>
+    <div class="col-md-4">
+        <div class="card">
+            <div class="card-header">
+                ✅ Mata Kuliah Saya
             </div>
-
-            <div class="mb-3">
-                <button id="btn-enroll-selected" class="btn btn-primary">Enroll Selected</button>
-                <span class="ms-3">Total SKS: <strong id="total-sks">0</strong></span>
-            </div>
-        </div>
-
-        {{-- Right: summary of enrolled courses --}}
-        <div class="col-md-4">
-            <div class="card">
-                <div class="card-header">My Courses</div>
-                <div class="card-body">
-                    <ul id="my-courses" class="list-group mb-2"></ul>
-                    <small class="text-muted">Status: ongoing / completed / dropped</small>
-                </div>
+            <div class="card-body">
+                <ul id="my-courses" class="list-group mb-2"></ul>
+                <small class="text-muted d-block mt-2">
+                    <strong>Status:</strong><br>
+                    • ongoing = sedang berlangsung<br>
+                    • completed = selesai<br>
+                    • dropped = dibatalkan
+                </small>
             </div>
         </div>
     </div>
@@ -59,24 +76,29 @@
         courseList.innerHTML = '';
         courses.forEach(course => {
             const li = document.createElement('li');
-            li.className = 'list-group-item d-flex justify-content-between align-items-center';
+            li.className = 'list-group-item';
             const isEnrolled = enrolled.some(e => e.course_id == course.course_id && e.status !== 'dropped');   
             const semesterMismatch = (student.semester != course.semester_offered);
             li.innerHTML = `
-                <div>
-                    <div class="form-check">
-                        <input class="form-check-input course-checkbox" type="checkbox" value="${course.course_id}"
-                                data-credits="${course.credits}" id="chk-${course.course_id}" ${isEnrolled || semesterMismatch ? 'disabled' : ''}>
-                        <label class="form-check-label" for="chk-${course.course_id}">
-                            <strong>${course.course_name}</strong> <small class="text-muted">(${course.course_code})</small>
-                            <div><small>${course.lecturer} — ${course.room}</small></div>
-                        </label>
+                <div class="row align-items-center">
+                    <div class="col-md-7">
+                        <div class="form-check">
+                            <input class="form-check-input course-checkbox" type="checkbox" value="${course.course_id}"
+                                    data-credits="${course.credits}" id="chk-${course.course_id}" ${isEnrolled || semesterMismatch ? 'disabled' : ''}>
+                            <label class="form-check-label" for="chk-${course.course_id}">
+                                <strong>${course.course_name}</strong> 
+                                <span class="badge bg-secondary">${course.course_code}</span>
+                                <div class="text-muted small mt-1">
+                                    👨‍🏫 ${course.lecturer} • 🏫 ${course.room}
+                                </div>
+                            </label>
+                        </div>
                     </div>
-                </div>
-                <div class="text-end">
-                    <div><span class="badge bg-info">${course.credits} SKS</span></div>
-                    <div class="mt-1">
-                        ${isEnrolled ? '<span class="badge bg-success">Enrolled</span>' : semesterMismatch ? '<span class="badge bg-warning text-dark">Semester Mismatch</span>' : '<button class="btn btn-sm btn-primary btn-enroll-single" data-id="'+course.course_id+'">Enroll</button>'}
+                    <div class="col-md-5 text-end">
+                        <span class="badge bg-info me-2">${course.credits} SKS</span>
+                        ${isEnrolled ? '<span class="badge bg-success">Terdaftar</span>' : 
+                          semesterMismatch ? '<span class="badge bg-warning text-dark">Beda Semester</span>' : 
+                          '<button class="btn btn-sm btn-primary btn-enroll-single" data-id="'+course.course_id+'">Daftar</button>'}
                     </div>
                 </div>
             `;
@@ -93,19 +115,27 @@
             enrolled.some(e => e.course_id == course.course_id && e.status !== 'dropped')
         );
 
+        if (myActiveCourses.length === 0) {
+            myCourses.innerHTML = '<li class="list-group-item text-center text-muted">Belum ada mata kuliah terdaftar</li>';
+            return;
+        }
+
         myActiveCourses.forEach(c => {
             const enrollmentDetails = enrolled.find(e => e.course_id == c.course_id);
             const status = enrollmentDetails ? enrollmentDetails.status : 'unknown';
+            const statusBadge = status === 'ongoing' ? 'bg-primary' : status === 'completed' ? 'bg-success' : 'bg-secondary';
             const li = document.createElement('li');
-            li.className = 'list-group-item d-flex justify-content-between align-items-center';
+            li.className = 'list-group-item';
             li.innerHTML = `
-                <div>
-                    <strong>${c.course_name}</strong>
-                    <div><small>${c.course_code}</small></div>
-                    <span class="badge bg-primary">${status}</span>
-                </div>
-                <div>
-                    ${status === 'ongoing' ? `<button class="btn btn-sm btn-warning btn-drop" data-id="${c.course_id}">Drop</button>` : ''}
+                <div class="d-flex justify-content-between align-items-start">
+                    <div>
+                        <strong>${c.course_name}</strong>
+                        <div><small class="text-muted">${c.course_code} • ${c.credits} SKS</small></div>
+                        <span class="badge ${statusBadge} mt-1">${status}</span>
+                    </div>
+                    <div>
+                        ${status === 'ongoing' ? `<button class="btn btn-sm btn-warning btn-drop" data-id="${c.course_id}">Drop</button>` : ''}
+                    </div>
                 </div>
             `;
             myCourses.appendChild(li);

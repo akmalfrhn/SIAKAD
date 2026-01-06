@@ -1,12 +1,19 @@
 @extends('layouts.app')
 
 @section('content')
-<h3>Add Course</h3>
-
-<form action="{{ route('admin.courses.store') }}" method="POST">
-    @csrf
-    @include('admin.courses.partials.form')
-    <button type="submit" class="btn btn-success">Save</button>
-    <a href="{{ route('admin.courses.index') }}" class="btn btn-secondary">Cancel</a>
-</form>
+<div class="card">
+    <div class="card-header">
+        ➕ Tambah Mata Kuliah
+    </div>
+    <div class="card-body">
+        <form action="{{ route('admin.courses.store') }}" method="POST">
+            @csrf
+            @include('admin.courses.partials.form')
+            <div class="mt-4">
+                <button type="submit" class="btn btn-primary">💾 Simpan</button>
+                <a href="{{ route('admin.courses.index') }}" class="btn btn-secondary">🔙 Batal</a>
+            </div>
+        </form>
+    </div>
+</div>
 @endsection
